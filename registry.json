@@ -8,7 +8,7 @@
       "repo": "shopperlabs/livewire-starter-kit",
       "description": "A full Livewire + Alpine storefront with checkout, accounts, and product pages.",
       "author": "shopperlabs",
-      "shopper": "^2.9",
+      "shopper": "^3.0",
       "tags": ["livewire", "storefront"],
       "official": true,
       "preview": null
@@ -20,7 +20,7 @@
       "repo": "shopperlabs/vue-starter-kit",
       "description": "An Inertia + Vue 3 storefront with Tailwind v4, Wayfinder routes, multi-currency zones, cart, checkout, and Stripe payment.",
       "author": "shopperlabs",
-      "shopper": "^2.9",
+      "shopper": "^3.0",
       "tags": ["vue", "inertia", "storefront"],
       "official": true,
       "preview": null
@@ -32,10 +32,24 @@
       "repo": "shopperlabs/react-starter-kit",
       "description": "An Inertia + React 19 storefront with Tailwind v4, Wayfinder routes, multi-currency zones, cart, checkout, and Stripe payment.",
       "author": "shopperlabs",
-      "shopper": "^2.9",
+      "shopper": "^3.0",
       "tags": ["react", "inertia", "storefront"],
       "official": true,
       "preview": null
+    },
+    {
+      "name": "Next.js Storefront starter kit",
+      "slug": "nextjs-storefront",
+      "package": "shopperlabs/nextjs-starter-kit",
+      "repo": "shopperlabs/nextjs-starter-kit",
+      "description": "A headless Next.js storefront on the Store API and the TypeScript SDK, with a three-step checkout and customer accounts.",
+      "author": "shopperlabs",
+      "shopper": "^3.0",
+      "tags": ["nextjs", "headless", "storefront"],
+      "official": true,
+      "preview": null,
+      "price": "$49",
+      "checkout": "https://trelund.com/templates/storefront"
     }
   ]
 }

@@ -27,7 +27,7 @@ jobs:
 
           ## Installation
 
-          Install a kit using the Shopper CLI:
+          Install a free kit using the Shopper CLI. A paid kit is bought on the page its price links to:
 
           ```bash
           php artisan shopper:kit:install <package>
@@ -45,9 +45,9 @@ jobs:
           if [ -n "$OFFICIAL" ]; then
             echo "### Official" >> README.md
             echo "" >> README.md
-            echo "| Name | Package | Description | Tags |" >> README.md
-            echo "|------|---------|-------------|------|" >> README.md
-            jq -r '.kits[] | select(.official == true) | "| [\(.name)](https://github.com/\(.repo)) | `\(.package)` | \(.description) | \(.tags | join(", ")) |"' registry.json >> README.md
+            echo "| Name | Package | Description | Price | Tags |" >> README.md
+            echo "|------|---------|-------------|-------|------|" >> README.md
+            jq -r '.kits[] | select(.official == true) | "| [\(.name)](\(if .price then .checkout else "https://github.com/\(.repo)" end)) | `\(.package)` | \(.description) | \(if .price then "[\(.price)](\(.checkout))" else "Free" end) | \(.tags | join(", ")) |"' registry.json >> README.md
             echo "" >> README.md
           fi
 
@@ -56,9 +56,9 @@ jobs:
           if [ -n "$COMMUNITY" ]; then
             echo "### Community" >> README.md
             echo "" >> README.md
-            echo "| Name | Package | Description | Tags |" >> README.md
-            echo "|------|---------|-------------|------|" >> README.md
-            jq -r '.kits[] | select(.official == false) | "| [\(.name)](https://github.com/\(.repo)) | `\(.package)` | \(.description) | \(.tags | join(", ")) |"' registry.json >> README.md
+            echo "| Name | Package | Description | Price | Tags |" >> README.md
+            echo "|------|---------|-------------|-------|------|" >> README.md
+            jq -r '.kits[] | select(.official == false) | "| [\(.name)](\(if .price then .checkout else "https://github.com/\(.repo)" end)) | `\(.package)` | \(.description) | \(if .price then "[\(.price)](\(.checkout))" else "Free" end) | \(.tags | join(", ")) |"' registry.json >> README.md
             echo "" >> README.md
           fi
 
@@ -73,7 +73,7 @@ jobs:
 
           Each starter kit is a Composer package or GitHub repository containing a `shopper-kit.yaml` manifest that declares which files to copy, which dependencies to install, and which commands to run after installation.
 
-          Learn more in the [Shopper documentation](https://docs.laravelshopper.dev).
+          Learn more in the [Shopper documentation](https://docs.shopperphp.com/3.x/starter-kits).
           FOOTER
 
           # Remove leading indentation from footer

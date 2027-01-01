@@ -11,3 +11,12 @@
 - [ ] `official` is set to `false`
 - [ ] `slug` is unique and uses lowercase kebab-case
 - [ ] I have read the [contributing guide](../CONTRIBUTING.md)
+
+### Paid kits only
+
+- [ ] `price` and `checkout` are set, and the first two boxes above do not apply
+- [ ] `kits/<slug>/` holds the manifest, README, changelog and screenshots
+
+**Sales page:**
+
+**How we can look at the code:**

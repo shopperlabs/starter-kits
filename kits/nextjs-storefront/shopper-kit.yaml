@@ -1,0 +1,23 @@
+name: 'Shopper Next.js Starter Kit'
+description: 'A headless Next.js storefront on the Shopper Store API and the TypeScript SDK, with a three-step checkout and customer accounts.'
+version: 1.0.0
+author: shopperlabs
+url: 'https://trelund.com/templates/storefront'
+docs: 'https://docs.shopperphp.com/3.x/starter-kits'
+stack: [nextjs, react, typescript]
+
+shopper: ^3.0
+node: '>=20.9'
+
+screenshots:
+  - screenshots/home.webp
+  - screenshots/products.webp
+  - screenshots/product.webp
+  - screenshots/cart.webp
+  - screenshots/checkout.webp
+
+dependencies:
+  next: ^16.4
+  react: ^19.2
+  tailwindcss: ^4.0
+  '@shopperlabs/shopper-sdk': ^1.0

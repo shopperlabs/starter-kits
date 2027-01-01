@@ -56,7 +56,19 @@
           },
           "preview": {
             "type": ["string", "null"]
+          },
+          "price": {
+            "type": "string",
+            "minLength": 1
+          },
+          "checkout": {
+            "type": "string",
+            "pattern": "^https://"
           }
+        },
+        "dependentRequired": {
+          "price": ["checkout"],
+          "checkout": ["price"]
         },
         "additionalProperties": false
       }

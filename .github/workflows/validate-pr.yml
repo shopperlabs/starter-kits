@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'registry.json'
+      - 'registry.schema.json'
+      - 'kits/**'
 
 jobs:
   validate:
@@ -56,6 +58,18 @@ jobs:
           FAILED=0
           for PACKAGE in $NEW_PACKAGES; do
             echo "Validating package: $PACKAGE"
+
+            # A paid kit lives in a private repository: its manifest is in this registry
+            PAID_SLUG=$(jq -r --arg pkg "$PACKAGE" '.kits[] | select(.package == $pkg and .price != null) | .slug' registry.json)
+            if [ -n "$PAID_SLUG" ]; then
+              if [ -f "kits/$PAID_SLUG/shopper-kit.yaml" ]; then
+                echo "  Paid kit, kits/$PAID_SLUG/shopper-kit.yaml: OK"
+              else
+                echo "::error::Paid kit $PACKAGE needs kits/$PAID_SLUG/shopper-kit.yaml"
+                FAILED=1
+              fi
+              continue
+            fi
 
             # Check GitHub repo exists and contains shopper-kit.yaml
             REPO=$(jq -r --arg pkg "$PACKAGE" '.kits[] | select(.package == $pkg) | .repo' registry.json)
